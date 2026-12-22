@@ -1,638 +1,702 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Anish Ketha — ML Engineer & SWE Portfolio</title>
-  <link rel="canonical" href="https://KingShmo.github.io/">
-  <meta name="robots" content="index,follow" />
-  <meta name="description" content="Portfolio of Anish Ketha — ML Engineer & Software Engineer. Projects: WayFindAR, Chase Wrapped, ML/Quant research, and more." />
-
-  <!-- Open Graph -->
-  <meta property="og:site_name" content="Anish Ketha" />
-  <meta property="og:url" content="https://KingShmo.github.io/" />
-  <meta property="og:title" content="Anish Ketha — ML Engineer & SWE" />
-  <meta property="og:description" content="AR + LLM navigation, ETL automation, and full-stack builds." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://KingShmo.github.io/og-card.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Anish Ketha — ML Engineer & SWE" />
-  <meta name="twitter:description" content="AR + LLM navigation, ETL automation, and full-stack builds." />
-  <meta name="twitter:image" content="https://KingShmo.github.io/og-card.png" />
-
-  <!-- Favicon -->
-  <meta name="theme-color" content="#0ea5e9" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230ea5e9'/%3E%3Ctext x='50' y='60' font-size='56' text-anchor='middle' fill='white' font-family='Arial, Helvetica, sans-serif'%3EA%3C/text%3E%3C/svg%3E">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- Analytics -->
-  <script defer data-domain="KingShmo.github.io" src="https://plausible.io/js/script.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anish Ketha — Software &amp; ML Engineer</title>
+  <meta name="description" content="Anish Ketha’s engineering portfolio. Treasury automation at Johnson &amp; Johnson, data pipelines at JPMorgan Chase and independent projects in machine learning, finance and AR.">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://kingshmo.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232744ed' rx='12'/%3E%3Cpath fill='white' d='M9 49 23 14h8l12 35h-9l-2-7H20l-3 7zm13-14h8l-4-12zM46 41h8v8h-8z'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anish Ketha — Software &amp; ML Engineer">
+  <meta property="og:description" content="Software for financial operations, machine learning and indoor navigation.">
+  <meta property="og:url" content="https://kingshmo.github.io/">
+  <meta property="og:image" content="https://kingshmo.github.io/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kingshmo.github.io/og-card.png">
+  <script>
+    try {
+      if (localStorage.getItem('ak-theme') === 'dark') document.documentElement.dataset.theme='dark';
+    } catch {}
+    // Keep local and branch previews out of production analytics.
+    if (location.hostname === 'kingshmo.github.io' && ['/', '/index.html'].includes(location.pathname)) {
+      const script = document.createElement('script');
+      script.src = 'https://plausible.io/js/script.js';
+      script.dataset.domain = 'KingShmo.github.io';
+      document.head.append(script);
+    }
+  </script>
   <style>
-    /* --------- Theme tokens --------- */
-    :root{
-      --bg:  12 12 16;
-      --fg:  245 245 250;
-      --muted: 170 170 180;
-      --card: 22 22 28;
-      --accent: 14 165 233;
-      --ring: 59 130 246;
+    :root {
+      --paper: #faf9f6; --panel: #fff; --ink: #18191d; --muted: #565960; --rule: #dcdcd7;
+      --blue: #2549eb; --accent: #2449f0; --green: #18925f; --soft: #eeede8;
+      --gutter: clamp(24px,7.6vw,136px);
+      color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 83px;
     }
-    :root.light{
-      --bg:  252 252 255;
-      --fg:  17 24 39;
-      --muted: 99 99 112;
-      --card: 255 255 255;
-      --accent: 2 132 199;
-      --ring: 2 132 199;
+    [data-theme=dark] {
+      --paper: #141618; --panel: #1b1e21; --ink: #f4f3ef; --muted: #b8bbc3; --rule: #34393e;
+      --blue: #91abff; --accent: #3559f4; --green: #4cd59c; --soft: #24262b; color-scheme: dark;
     }
-
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
-      color: rgb(var(--fg));
-      background: rgb(var(--bg));
-      line-height: 1.6;
+    * { box-sizing: border-box }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased }
+    h1,h2,h3,p,figure,ul { margin:0 }
+    h1,h2,h3,.mark { font-family:"Helvetica Neue",Arial,sans-serif }
+    a,button { font:inherit; color:inherit; text-decoration:none; touch-action:manipulation }
+    button { cursor:pointer; background:none; border:0; padding:0 }
+    a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid var(--blue); outline-offset:5px }
+    svg { display:block }
+    .icon { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+    .wrap { width:min(1140px,100% - var(--gutter) * 2); margin-inline:auto }
+    .row,nav,.nav-actions,.tools,.title,.filters,.button,.text-btn,.social,.contact-links,.summary-main,.summary-meta,.status,.mark,.project-name { display:flex; align-items:center }
+    .row,.title,.project-name { justify-content:space-between; gap:20px }
+    .skip { position:fixed; top:-120px; left:20px; z-index:12; padding:12px; background:var(--panel) }
+    .skip:focus { top:12px }
+    [hidden] { display:none !important }
+    header { position:sticky; z-index:5; top:0; background:var(--paper); border-bottom:1px solid var(--rule) }
+    .top { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:80px; gap:25px }
+    .mark { font-weight:800; font-size:33px; letter-spacing:-3.1px; line-height:1; width:fit-content }
+    .mark span,h1 span { color:var(--blue) }
+    nav { gap:clamp(20px,3vw,43px) }
+    nav a,.text-btn,.nav-actions { font-size:15px; font-weight:540 }
+    nav a { color:var(--muted); padding:8px 0; position:relative }
+    nav a::after { position:absolute; content:""; bottom:2px; left:0; right:0; height:2px; background:var(--blue); transform-origin:left; transform:scaleX(0); transition:transform .2s }
+    nav a[aria-current],nav a:hover { color:var(--ink) }
+    nav a[aria-current]::after,nav a:hover::after { transform:none }
+    .nav-actions { justify-content:end; gap:21px }
+    .button { width:fit-content; justify-content:center; gap:11px; border:1px solid; padding:0 19px; height:43px; border-radius:99px; font-weight:600; white-space:nowrap; transition:background .2s, color .2s, transform .2s }
+    .button:hover { color:var(--paper); background:var(--ink); border-color:var(--ink); transform:translateY(-2px) }
+    .button .icon { width:17px; height:17px; stroke-width:2 }
+    .icon-btn,.social { width:38px; height:42px; display:grid; place-items:center; border-radius:9px }
+    .icon-btn:hover,.text-btn:hover,.social:hover,.contact-links a:hover,.inline-link { color:var(--blue) }
+    .icon-btn:hover,.social:hover { background:var(--soft) }
+    #menu,[data-theme=light] .sun,[data-theme=dark] .moon { display:none }
+    .hero { position:relative; overflow:hidden; isolation:isolate }
+    .intro { position:relative; display:grid; grid-template-columns:60% 40%; align-items:center; padding:clamp(60px,6.1vw,90px) 0 clamp(66px,6.9vw,104px) }
+    .status { font-size:14px; line-height:1.6; gap:11px; font-weight:500; color:var(--muted); margin:0 0 19px 5px }
+    .status::before { content:""; display:block; width:8px; height:8px; background:var(--green); box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 13%,transparent); border-radius:50% }
+    h1 { font-size:clamp(64px,8.65vw,119px); font-weight:700; letter-spacing:-.066em; line-height:1; margin-left:-.04em; white-space:nowrap }
+    .role { font:500 clamp(25px,2.65vw,39px)/1.3 "Helvetica Neue",Arial,sans-serif; letter-spacing:-.047em; margin-top:13px }
+    .role em { font:italic 1.08em Georgia,serif; letter-spacing:-.045em; color:var(--blue) }
+    .bio { max-width:492px; line-height:1.65; font-size:clamp(17px,1.32vw,19px); color:var(--muted); margin-top:21px; letter-spacing:-.012em }
+    .tools { gap:12px; margin-top:31px }
+    .primary { color:white; background:var(--accent); height:50px; padding:0 23px; border:0; gap:15px }
+    .primary:hover { color:white; background:#1935b9 }
+    .primary .icon { width:19px; height:19px }
+    .tools::after { content:""; width:1px; height:24px; background:var(--rule); margin-inline:10px 5px }
+    .social { order:1; transition:color .2s,transform .2s }
+    .social .icon { width:24px; height:24px }
+    .social:hover { transform:translateY(-2px) }
+    .portrait { position:relative; justify-self:center; width:min(25.5vw,338px); margin:0 5% 0 0; padding:12px 12px 0; border:1px solid #10192913; background:#fff; transform:rotate(4.5deg); box-shadow:0 22px 45px -16px #18253a30,0 4px 9px #16203717; transition:transform .5s cubic-bezier(.2,.7,.2,1) }
+    .portrait:hover { transform:rotate(1.5deg) translateY(-3px) }
+    .portrait img { display:block; width:100%; aspect-ratio:1/1.08; object-fit:cover; object-position:center 41%; height:auto; background:#d9d6de }
+    figcaption { display:flex; justify-content:center; align-items:center; height:clamp(56px,5vw,68px) }
+    .signature { width:50%; height:82%; color:#193ebf }
+    .rays { position:absolute; width:20%; top:-10%; right:-14%; color:var(--blue); transform:rotate(-6deg) }
+    .wave { position:absolute; pointer-events:none; z-index:-1; width:max(61vw,735px); height:94%; top:6%; left:calc(50% - 6vw); color:var(--blue); opacity:.33; mask-image:linear-gradient(90deg,transparent 0%,#000 35%) }
+    .block { border-top:1px solid var(--rule); padding:65px 0 80px }
+    .title { margin-bottom:32px }
+    h2 { display:flex; align-items:center; gap:16px; font-size:clamp(36px,3.8vw,56px); font-weight:570; line-height:1.08; letter-spacing:-.065em }
+    .spark { width:.72em; height:.72em; color:var(--blue); flex:none; transition:transform .4s }
+    h2:hover .spark { transform:rotate(45deg) }
+    .text-btn { gap:8px; font-size:14px; padding:10px 0 }
+    .text-btn .icon { width:17px }
+    .employers { border-bottom:1px solid var(--rule) }
+    details { border-top:1px solid var(--rule) }
+    summary { list-style:none; display:grid; grid-template-columns:1fr auto 32px; gap:clamp(15px,3vw,46px); align-items:center; cursor:pointer; padding:26px 0 }
+    summary::-webkit-details-marker { display:none }
+    .summary-main { gap:21px }
+    .logo { width:55px; height:55px; flex:none; border-radius:13px; display:grid; place-items:center; letter-spacing:-1.3px; color:white; font-weight:700; line-height:1 }
+    .jnj { background:#d91823; font:600 23px/1 Georgia,serif; letter-spacing:-2px }
+    .chase { background:#16385e }
+    .asc { background:#262628; font:bold 26px Arial }
+    .coke { background:#e1222f; font:italic bold 19px Georgia,serif }
+    .company,.job,.when,.location { display:block }
+    .company,.project-name strong { font:600 clamp(20px,1.65vw,24px)/1.25 "Helvetica Neue",Arial,sans-serif; letter-spacing:-.04em }
+    .job,.location { margin-top:4px; color:var(--muted); font-size:15px; line-height:1.4 }
+    .summary-meta { flex-direction:column; align-items:end; font-size:15px; color:var(--ink); font-weight:500 }
+    .location { font-weight:400; font-size:14px }
+    .plus { width:32px; height:32px; border-radius:50%; border:1px solid var(--rule); display:grid; place-items:center }
+    .plus::before,.plus::after { content:""; grid-area:1/1; background:currentColor; width:13px; height:1.5px }
+    .plus::after { transform:rotate(90deg) }
+    details[open] .plus::after { display:none }
+    summary:hover .plus,details[open] .plus { border-color:var(--blue); color:var(--blue) }
+    .detail { margin:-4px 76px 30px; max-width:805px; color:var(--muted); font-size:16px; line-height:1.7 }
+    .detail strong,.biography strong { color:var(--ink); font-weight:600 }
+    .detail p+p,.biography p+p { margin-top:13px }
+    .stack { margin-top:17px; color:var(--ink); font:13px/1.65 ui-monospace,Consolas,monospace }
+    .filters { gap:6px; flex-wrap:wrap }
+    .filters button { padding:7px 14px; font-size:14px; border-radius:40px; color:var(--muted) }
+    .filters button:hover { color:var(--ink); background:var(--soft) }
+    .filters button[aria-pressed=true] { background:var(--ink); color:var(--paper) }
+    .work-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px 30px }
+    .project { text-align:left; display:block; width:100% }
+    .cover { display:block; overflow:hidden; border-radius:13px; position:relative; aspect-ratio:1.85 }
+    .cover svg { width:100%; height:100%; transition:transform .5s cubic-bezier(.17,.55,.4,1) }
+    .project:hover .cover svg { transform:scale(1.045) }
+    .project-name { margin:19px 0 6px }
+    .project:hover .project-name { color:var(--blue) }
+    .caption { font-size:15px; color:var(--muted) }
+    .project.minor { grid-column:1/-1; display:flex; gap:22px; align-items:center; border-block:1px solid var(--rule); padding:20px 0 }
+    .minor .project-name { flex:1; margin:0 }
+    .minor .caption { white-space:nowrap }
+    .biography { display:grid; grid-template-columns:1.15fr 1fr; gap:9%; color:var(--muted); line-height:1.72; font-size:17px }
+    .skills { margin:0; font-size:15px }
+    .skills > div { display:grid; grid-template-columns:112px 1fr; gap:12px; border-top:1px solid var(--rule); padding:12px 0 }
+    dt { color:var(--ink); font-weight:600 }
+    dd { margin:0 }
+    #contact { padding-bottom:54px }
+    #email { font-size:clamp(23px,4.8vw,63px); letter-spacing:-.055em; line-height:1.25; color:var(--blue); display:inline-flex; gap:.22em; align-items:center }
+    #email:hover { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:7px }
+    #email .icon { width:.8em; height:.8em }
+    .contact-links { gap:26px; margin-top:23px; flex-wrap:wrap }
+    .contact-links a { display:flex; gap:6px; align-items:center; font-weight:500 }
+    .contact-links svg { width:15px }
+    footer { padding:22px 0; border-top:1px solid var(--rule); font-size:14px; color:var(--muted) }
+    dialog { max-width:min(90vw,545px); width:100%; border-radius:18px; border:1px solid var(--rule); padding:32px; color:var(--ink); background:var(--panel); box-shadow:0 30px 80px #10182a35; max-height:85dvh }
+    dialog::backdrop { background:#0d132981; backdrop-filter:blur(4px) }
+    body:has(dialog[open]) { overflow:hidden }
+    dialog h3 { font-size:32px; line-height:1.12; margin:16px 30px 16px 0; letter-spacing:-.05em }
+    dialog p { color:var(--muted); line-height:1.68; margin-bottom:15px }
+    dialog .button { margin-top:25px; font-size:15px; height:45px }
+    .dismiss { position:absolute; top:10px; right:12px }
+    .kicker { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--blue) }
+    @media (min-width:1001px) and (max-height:780px) {
+      .intro { padding-block:58px 65px }
+      .portrait { width:min(25.5vw,315px) }
+      .block { padding-top:45px }
     }
-    a{color: rgb(var(--accent)); text-decoration: none}
-    a:hover{text-decoration: underline}
-    .container{max-width:1100px;margin-inline:auto;padding:24px}
-
-    /* --------- Low-poly animated background --------- */
-    .poly-bg{
-      position: fixed; inset: -10%;
-      z-index: -1; pointer-events:none; opacity:.5;
+    @media (max-width:1000px) {
+      :root { --gutter:5vw; scroll-padding-top:69px }
+      .top { min-height:69px; gap:8px }
+      nav { gap:22px }
+      nav a,.nav-actions { font-size:14px }
+      .nav-actions { gap:9px }
+      .intro { grid-template-columns:59% 41%; padding:61px 0 }
+      .portrait { width:30vw; margin-right:0; padding:9px 9px 0 }
+      .wave { width:72vw; left:41% }
+      h1 { font-size:9vw }
+      .bio { font-size:16px; max-width:95% }
+      .block { padding:49px 0 60px }
+      .title { margin-bottom:25px }
+      .biography { gap:6% }
+      .work-grid { gap:32px 20px }
+      #projects .title { align-items:start; flex-direction:column; gap:20px }
     }
-    .poly-bg polygon{ transform-origin:center; animation: floaty 18s ease-in-out infinite; filter: drop-shadow(0 8px 24px rgba(0,0,0,.25)); }
-    .poly-bg polygon:nth-child(odd){ animation-duration: 24s }
-    .poly-bg polygon:nth-child(3n){ animation-duration: 28s }
-    @keyframes floaty{ 0%{transform:translateY(0)} 50%{transform:translateY(-18px)} 100%{transform:translateY(0)} }
-
-    header{
-      position:sticky; top:0; z-index:50;
-      backdrop-filter: blur(8px);
-      background: color-mix(in oklab, rgb(var(--bg)) 85%, transparent);
-      border-bottom: 1px solid rgba(255,255,255,.06);
+    @media (max-width:720px) {
+      :root { --gutter:6vw; scroll-padding-top:65px }
+      .top { min-height:65px; display:flex; justify-content:space-between }
+      .mark { font-size:30px }
+      .nav-actions { gap:6px }
+      .nav-actions .button { height:37px; padding:0 13px; gap:6px }
+      .icon-btn { width:36px }
+      #menu { display:grid }
+      #menu[aria-expanded=false] .x,#menu[aria-expanded=true] .hamburger { display:none }
+      nav { display:none; position:absolute; top:100%; left:0; right:0; background:var(--paper); padding:10px var(--gutter) 24px; border-bottom:1px solid var(--rule); box-shadow:0 22px 25px #0910220a }
+      nav.visible { display:flex; flex-direction:column; align-items:start; gap:4px }
+      nav a { font-size:17px }
+      .intro { display:flex; flex-direction:column; align-items:start; padding:43px 0 53px }
+      .intro > div { width:100%; min-width:0 }
+      .status { margin-bottom:14px; font-size:13px }
+      h1 { font-size:min(14.9vw,89px) }
+      .role { font-size:clamp(23px,6.25vw,29px); margin-top:10px }
+      .bio { font-size:16px; max-width:510px; margin-top:15px; line-height:1.56 }
+      .tools { margin-top:23px; gap:7px }
+      .primary { height:46px; font-size:15px; padding:0 19px }
+      .portrait { width:clamp(208px,58vw,275px); align-self:center; margin-top:43px; transform:rotate(3.5deg) }
+      figcaption { height:47px }
+      .wave { width:149vw; left:-23vw; top:auto; bottom:1%; height:48%; mask-image:none }
+      .block { padding:39px 0 50px }
+      .title { margin-bottom:24px; gap:8px }
+      h2 { font-size:clamp(30px,8.1vw,41px); gap:10px }
+      .text-btn { font-size:13px; gap:4px }
+      summary { grid-template-columns:minmax(0,1fr) 28px; gap:8px; padding:20px 0 }
+      .summary-meta { grid-row:2; display:block; margin-left:58px; font-size:13px; font-weight:400; color:var(--muted) }
+      .location { font-size:13px; margin-top:1px }
+      .company,.project-name strong { font-size:19px }
+      .summary-main { gap:13px }
+      .plus { width:28px; height:28px }
+      .job { font-size:14px; margin-top:2px }
+      .logo { width:45px; height:45px; font-size:18px; border-radius:10px }
+      .detail { margin:0 0 24px; font-size:15px }
+      .work-grid,.biography { grid-template-columns:1fr; gap:32px }
+      .biography { font-size:16px }
+      .project.minor { flex-wrap:wrap; gap:6px }
+      .minor .project-name { flex-basis:100% }
+      .project-name { margin-top:13px }
+      .filters { gap:4px }
+      .filters button { padding:7px 10px; font-size:13px }
+      .contact-links { gap:16px; font-size:14px }
+      .skills > div { grid-template-columns:92px 1fr }
+      dialog { padding:22px }
+      dialog h3 { font-size:26px }
+      .kicker { padding-right:28px }
     }
-    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px}
-    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
-    .logo{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,rgb(var(--accent)),rgb(var(--ring)));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-
-    .nav a{color:rgb(var(--fg));opacity:.85;padding:8px 10px;border-radius:10px}
-    .nav a:hover{opacity:1;background:rgba(255,255,255,.06)}
-    .theme-switch{border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); padding:8px 10px; border-radius:9999px; cursor:pointer}
-
-    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding-block:50px}
-    @media (max-width:900px){.hero{grid-template-columns:1fr}}
-
-    /* Global Card Styles */
-    .card{
-      background: color-mix(in oklab, rgb(var(--card)) 92%, transparent);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:24px; padding:24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
-      border-left: 4px solid transparent;
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    @media (max-width:370px) {
+      .tools { gap:4px }
+      .tools::after { margin:0 4px }
+      .social { width:31px }
+      .social .icon { width:21px; height:21px }
+      .primary { padding-inline:15px; gap:9px }
+      h1 { font-size:14.45vw }
+      .nav-actions { gap:2px }
+      .filters button { padding:6px 7px }
+      .title { flex-wrap:wrap }
+      .summary-meta { margin-left:0; grid-column:1/-1 }
+      .summary-meta .location { display:inline-block; margin-left:9px }
+      .block .button { white-space:normal }
     }
-    
-    /* Color Coded Experience Brands */
-    .brand-jj {
-      border-left-color: #C8102E !important;
-      background: linear-gradient(135deg, rgba(200, 16, 46, 0.08) 0%, color-mix(in oklab, rgb(var(--card)) 92%, transparent) 40%);
+    @media (prefers-reduced-motion:reduce) {
+      :root { scroll-behavior:auto }
+      *,*::before,*::after { transition:none !important }
     }
-    .brand-jpmc {
-      border-left-color: #005EB8 !important;
-      background: linear-gradient(135deg, rgba(0, 94, 184, 0.08) 0%, color-mix(in oklab, rgb(var(--card)) 92%, transparent) 40%);
-    }
-    .brand-ascendion {
-      border-left-color: #E31837 !important;
-      background: linear-gradient(135deg, rgba(227, 24, 55, 0.08) 0%, color-mix(in oklab, rgb(var(--card)) 92%, transparent) 40%);
-    }
-    .brand-coke {
-      border-left-color: #F40009 !important;
-      background: linear-gradient(135deg, rgba(244, 0, 9, 0.08) 0%, color-mix(in oklab, rgb(var(--card)) 92%, transparent) 40%);
-    }
-    .brand-jj:hover, .brand-jpmc:hover, .brand-ascendion:hover, .brand-coke:hover {
-      transform: translateY(-4px);
-    }
-
-    h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:0}
-    h2{font-size:clamp(22px,2.6vw,30px);margin:4px 0 0 0}
-    .muted{color:rgb(var(--muted))}
-    
-    .kpi{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
-    .kpi .pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;font-weight:600}
-    
-    .stack{display:flex;flex-wrap:wrap;gap:10px}
-    .chip{padding:6px 10px;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:13px}
-    .divider{height:1px;background:linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,0));margin-top:8px}
-
-    /* Portrait + icon row */
-    .portrait{width:100%;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);object-fit:cover}
-    .icon-row{display:flex;justify-content:center;gap:14px;margin-top:8px}
-    .icon-btn{
-      width:42px;height:42px;display:flex;align-items:center;justify-content:center;
-      background:#fff;color:#111;border:1px solid rgba(0,0,0,.12);
-      border-radius:10px;font-size:22px;transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
-      cursor: pointer;
-    }
-    .icon-btn.circle{border-radius:50%}
-    .icon-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
-    .icon-btn.resume{background:#fff;color:#111}
-    
-    /* Resume specific button styles */
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.1);
-      color: rgb(var(--fg));
-      border: 1px solid rgba(255,255,255,0.2);
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); text-decoration: none; }
-
-    /* Sections */
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-    .span-6{grid-column:span 6}
-    .span-12{grid-column:span 12}
-    @media (max-width:900px){.span-6{grid-column:span 12}}
-
-    .bullets{padding-left:1.1rem;margin:0}.bullets li{margin:.6rem 0; color: #e2e8f0;}
-    section{scroll-margin-top:80px}
-    .section-title{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
-
-    /* About */
-    .about-section{text-align:center;max-width:1100px;margin:0 auto;padding:2rem 1rem}
-    .about-flex{display:flex;align-items:flex-start;gap:2.5rem;margin-top:1.2rem;justify-content:center;flex-wrap:wrap}
-    .about-cartoon{width:180px;max-width:30vw;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-    .about-main{flex:1;min-width:260px;max-width:700px;display:flex;flex-direction:column;gap:1.2rem;align-items:flex-start}
-    .about-text{text-align:left;font-size:1.05rem;line-height:1.8;color:rgb(var(--muted))}
-    .about-details-container{width:100%;display:flex;justify-content:center;margin-top:8px}
-    .about-containers{display:flex;gap:16px;flex-wrap:wrap}
-    .details-container{background:color-mix(in oklab, rgb(var(--card)) 92%, transparent);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;min-width:220px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-    .details-container h3{margin:8px 0 4px}.details-container p{margin:0;color:rgb(var(--muted))}
-    .icon{color:rgb(var(--accent))}.italic{font-style:italic}
-
-    /* Projects */
-    .filter{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
-    .toggle{padding:8px 12px;border-radius:9999px;border:1px solid rgba(255,255,255,.15);cursor:pointer;background:rgba(255,255,255,.06);color:rgb(var(--fg));font-weight:600}
-    .toggle.active{background: rgba(14,165,233,.16); border-color: rgba(14,165,233,.6); color: rgb(var(--accent));}
-    .project{
-      position: relative;
-      overflow: hidden;
-      border-left: none !important;
-      background:
-        radial-gradient(1200px 600px at -20% -20%, rgba(14,165,233,.08), transparent 60%),
-        radial-gradient(1000px 600px at 120% 120%, rgba(59,130,246,.08), transparent 60%),
-        color-mix(in oklab, rgb(var(--card)) 92%, transparent);
-    }
-    .project:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-    .project h3{margin:.2rem 0}
-    .badge{font-size:13px;border:1px solid rgba(255,255,255,.15);border-radius:9999px;padding:4px 8px;color:rgb(var(--accent))}
-
-    /* Skills bars */
-    .skill-grid{display:flex;flex-direction:column;gap:1rem}
-    .skill-item{background:rgba(255,255,255,.06);padding:.8rem;border-radius:8px}
-    .skill-header{display:flex;justify-content:space-between;margin-bottom:.5rem}
-    .skill-bar{height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
-    .skill-progress{height:100%;background:linear-gradient(90deg, rgb(var(--accent)) 0%, rgb(var(--ring)) 100%);border-radius:4px;transition:width 1s ease}
-
-    .footer{padding:24px 0;color:rgb(var(--muted));font-size:14px}
   </style>
 </head>
 <body>
-  <!-- Low-poly animated background -->
-  <svg class="poly-bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="rgb(var(--accent))" stop-opacity=".24"/>
-        <stop offset="100%" stop-color="rgb(var(--ring))" stop-opacity=".24"/>
-      </linearGradient>
-      <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="rgb(var(--ring))" stop-opacity=".18"/>
-        <stop offset="100%" stop-color="rgb(var(--accent))" stop-opacity=".18"/>
-      </linearGradient>
-    </defs>
-    <polygon fill="url(#g1)" points="0,1000 0,500 400,800"/>
-    <polygon fill="url(#g2)" points="0,0 600,0 260,360"/>
-    <polygon fill="url(#g1)" points="1600,0 1000,0 1340,380"/>
-    <polygon fill="url(#g2)" points="1600,1000 1100,680 1600,420"/>
-    <polygon fill="url(#g1)" points="600,1000 1000,760 1200,1000"/>
-    <polygon fill="url(#g2)" points="420,120 900,340 540,520"/>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 1v38M1 20h38M6.5 6.5l27 27m-27 0 27-27" stroke="currentColor" stroke-width="5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18a1.5 1.5 0 0 1 1.5 1.5v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9.4v10h3.1v-10H5Zm1.55-5.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm3.8 5.1v10h3.1v-5.05c0-1.33.3-2.57 1.88-2.57 1.62 0 1.64 1.53 1.64 2.65v4.97h3.1v-5.57c0-2.7-.6-4.68-3.68-4.68-1.49 0-2.48.8-2.9 1.57h-.04V9.4Z"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .8C5.6.8.5 5.9.5 12.3c0 5.07 3.3 9.37 7.86 10.9.58.1.79-.25.79-.55v-2.13c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.09 1.76 1.2 1.76 1.2 1.03 1.75 2.7 1.25 3.36.96.1-.74.4-1.25.74-1.54-2.55-.3-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.17a11 11 0 0 1 5.76 0c2.2-1.48 3.15-1.17 3.15-1.17.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.05.78 2.13v3.13c0 .3.21.66.8.55a11.5 11.5 0 0 0 7.81-10.9C23.5 5.9 18.4.8 12 .8Z"/>
+    </symbol>
   </svg>
-
+  <a class="skip" href="#main">Skip to content</a>
   <header>
-    <div class="container nav">
-      <div class="brand"><span class="logo">AK</span><span>Anish Ketha</span></div>
-      <nav class="stack" aria-label="Primary">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
+    <div class="wrap top">
+      <a class="mark" href="#home" aria-label="Anish Ketha home">AK<span>.</span></a>
+      <nav id="nav" aria-label="Sections">
+        <a href="#home" aria-current="location">Home</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <button id="theme" class="theme-switch" aria-pressed="false" aria-label="Toggle light mode">☀️</button>
       </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme" aria-label="Dark mode" aria-pressed="false" title="Switch theme">
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.2A9.2 9.2 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M18.4 18.4 20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></svg>
+        </button>
+        <a class="button" href="Anish_Ketha_Resume_2026.pdf" target="_blank" rel="noopener">Résumé<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <button id="menu" class="icon-btn" aria-expanded="false" aria-controls="nav" aria-label="Navigation">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="hamburger" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- HERO -->
-    <section id="home" class="hero">
-      <div class="card">
-        <h1>Hey, I'm <strong>Anish Ketha</strong></h1>
-        <h2 class="muted" style="margin-top:6px">ML Engineer &amp; Software Engineer</h2>
-
-        <p class="muted" style="margin-top:8px">
-          Purdue CS &amp; Finance (Dec 2026). Hackathon Finalist: <strong>JPMorgan (3rd)</strong>, <strong>Ignite WebAR &amp; AI (2nd)</strong>.
-          I like trying things out, learning as I go, and making each version better than the last.
-        </p>
-
-        <div class="kpi" role="list" aria-label="Highlights">
-          <div class="pill" role="listitem">JPMorgan Global Hackathon — 3rd</div>
-          <div class="pill" role="listitem">Ignite Pitch-Off (WebAR &amp; AI) — 2nd</div>
-          <div class="pill" role="listitem">Dean’s List — College of Science</div>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="name">
+      <svg id="wave" class="wave" aria-hidden="true" viewBox="0 0 820 480" preserveAspectRatio="none" stroke="currentColor" stroke-width=".9" fill="none"></svg>
+      <div class="wrap intro">
+        <div>
+          <p class="status">Open to full-time roles</p>
+          <h1 id="name">Anish Ketha<span>.</span></h1>
+          <p class="role">Software &amp; <em>ML Engineer</em></p>
+          <p class="bio">I build software for finance teams, from AI agents at Johnson &amp; Johnson to automated reporting at JPMorgan Chase.</p>
+          <div class="tools">
+            <a class="button primary" href="#contact">Get in touch<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="social" href="https://github.com/KingShmo" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+            <a class="social" href="https://www.linkedin.com/in/anishketha" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+            <a class="social" href="mailto:kethaa0314@gmail.com" aria-label="Email Anish" title="Email Anish"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
+          </div>
         </div>
-
-        <div style="display:flex;gap:12px;margin-top:18px">
-          <a class="btn" href="Anish_Ketha_Resume_2026.pdf" target="_blank">📄 Download Resume</a>
-          <a class="btn" href="mailto:kethaa0314@gmail.com">✉️ Email me</a>
-        </div>
-
-        <div class="divider" style="margin-top:18px"></div>
-        <h2 style="margin-top:12px">Now</h2>
-        <ul class="bullets">
-          <li>Building AI agents at <strong>Johnson &amp; Johnson</strong> to automate global treasury data pipelines.</li>
-          <li>Prototyping <strong>WayFindAR</strong> — AR indoor navigation with <strong>LLM-guided</strong> route intelligence.</li>
-          <li>Shipping React/TypeScript frontends and clean, testable Java/Spring backends.</li>
-        </ul>
-        <div class="stack" style="margin-top:12px">
-          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">TypeScript</span>
-          <span class="chip">React</span><span class="chip">Spring Boot</span><span class="chip">PySpark</span>
-          <span class="chip">AWS</span><span class="chip">SQL</span>
-        </div>
+        <figure class="portrait">
+          <img src="portrait.jpg" alt="Anish Ketha" width="1365" height="2048" fetchpriority="high">
+          <figcaption aria-label="Purdue ’26">
+            <svg class="signature" viewBox="0 0 172 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" aria-hidden="true">
+              <g transform="rotate(-5 80 27) skewX(-8)">
+                <path d="M12 45Q17 21 21 12M7 23C7 7 49 -1 39 15Q33 25 14 30M42 24Q34 47 51 23Q45 42 59 27L62 21L59 33Q67 18 72 22M84 23C79 16 68 33 74 33Q80 34 91 7Q82 42 95 25Q90 40 105 21Q99 43 116 23Q117 15 111 23Q104 39 124 26"/>
+                <path d="M129 11l-3 6M135 18C141 3 157 10 135 28L131 32Q140 28 148 30M168 10Q153 17 153 28C154 39 172 19 162 20Q158 20 154 25" />
+                <path d="M36 44Q87 35 155 39" stroke-width="1.65"/>
+              </g>
+            </svg>
+          </figcaption>
+          <svg class="rays" viewBox="0 0 68 67" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M7 27 12 5M24 38Q38 19 49 12M38 56 62 49"/></svg>
+        </figure>
       </div>
+    </section>
 
-      <div class="card">
-        <img src="portrait.jpg" alt="Professional portrait of Anish Ketha" class="portrait" />
-
-        <!-- ICONS directly under the portrait -->
-        <div class="icon-row" aria-label="Profile links" id="socials-container">
-          <button class="icon-btn" title="LinkedIn" aria-label="LinkedIn"
-                  onclick="window.open('https://www.linkedin.com/in/anishketha', '_blank')">
-            <i class="fa-brands fa-linkedin"></i>
-          </button>
-          <button class="icon-btn circle" title="GitHub" aria-label="GitHub"
-                  onclick="window.open('https://github.com/KingShmo', '_blank')">
-            <i class="fa-brands fa-github"></i>
-          </button>
-          <button class="icon-btn resume" title="Résumé (PDF)" aria-label="Resume"
-                  onclick="window.open('Anish_Ketha_Resume_2026.pdf', '_blank')">
-            <i class="fa-solid fa-file-lines"></i>
-          </button>
+    <section class="block" id="experience">
+      <div class="wrap">
+        <div class="title">
+          <h2><svg class="spark" aria-hidden="true"><use href="#star"/></svg>Experience</h2>
+          <button id="expand" class="text-btn" aria-controls="employers"><span>Expand all</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div class="employers" id="employers">
+          <details open>
+            <summary>
+              <span class="summary-main">
+                <span class="logo jnj" aria-hidden="true">J&amp;J</span>
+                <span><span class="company">Johnson &amp; Johnson</span><span class="job">Software Engineer Intern</span></span>
+              </span>
+              <span class="summary-meta"><span class="when">Jun – Aug 2026</span><span class="location">New Brunswick, NJ</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>I built AI agents that helped the global treasury team clear <strong>over 60,000 unreconciled transactions</strong>. I also built a risk model that ranked <strong>2,200 balance sheet accounts</strong> so reviewers could tackle the most urgent cases first.</p>
+              <p>I migrated forecasting models from Domino to Databricks with PySpark and SparkR, then brought actuals, targets and forecasts together in a SQL model for Power BI and Copilot.</p>
+              <p class="stack">PySpark · SparkR · Databricks · SQL · Power BI</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="logo chase" aria-hidden="true"><svg width="31" height="31" viewBox="0 0 32 32" fill="currentColor"><path id="chase-part" d="M9 1h13l8 8H9Z"/><use href="#chase-part" transform="rotate(90 16 16)"/><use href="#chase-part" transform="rotate(180 16 16)"/><use href="#chase-part" transform="rotate(270 16 16)"/></svg></span>
+                <span><span class="company">JPMorgan Chase</span><span class="job">Corporate Summer Analyst</span></span>
+              </span>
+              <span class="summary-meta"><span class="when">Jun – Aug 2025</span><span class="location">Newark, DE</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>My Python and Alteryx workflows cut <strong>over 1,460 hours</strong> of manual processing per year and gave finance teams real-time reporting.</p>
+              <p>For the Asia-Pacific team, I automated checks across millions of ledger entries to flag unsettled transactions. That reduced reconciliation errors by <strong>30%</strong>.</p>
+              <p class="stack">Python · Alteryx · Git · Jira</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="logo asc" aria-hidden="true">A</span>
+                <span><span class="company">Ascendion</span><span class="job">Machine Learning Engineer</span></span>
+              </span>
+              <span class="summary-meta"><span class="when">Jun – Aug 2023</span><span class="location">Basking Ridge, NJ</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>I built a simulation that let analysts explore how selling assets would affect budgets. I mapped the relationships among assets in Neo4j so analysts could see what else a sale might affect.</p>
+              <p>I also prototyped a healthcare chatbot that classified user-submitted images and symptom descriptions.</p>
+              <p class="stack">C# · React · Neo4j · PyTorch · spaCy · OpenCV</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="summary-main">
+                <span class="logo coke" aria-hidden="true">Coke</span>
+                <span><span class="company">The Coca-Cola Company</span><span class="job">Asset Auditor</span></span>
+              </span>
+              <span class="summary-meta"><span class="when">Jun – Aug 2022</span><span class="location">Brooklyn, NY</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="detail">
+              <p>I automated asset audit reporting with Python and Excel, saving <strong>over 900 hours a year</strong>. My dashboards helped the team identify locations where equipment was likely to stay in use.</p>
+              <p>I grouped nearby locations into survey routes so the team could complete <strong>40% more audits per day</strong>.</p>
+              <p class="stack">Python · pandas · Excel</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="about-section">
-      <div class="about-header">Get to Know More</div>
-      <h2>About Me</h2>
-      <div class="about-flex">
-        <img src="coding_cartoon.png" alt="Coding cartoon" class="about-cartoon" />
-        <div class="about-main">
-          <div class="about-details-container">
-            <div class="about-containers">
-              <div class="details-container">
-                <i class="fa-solid fa-briefcase icon" style="font-size:28px"></i>
-                <h3>Experience</h3>
-                <p><span class="italic">4 Internships<br/>SWE, ML, Finance</span></p>
-              </div>
-              <div class="details-container">
-                <i class="fa-solid fa-graduation-cap icon" style="font-size:28px"></i>
-                <h3>Education</h3>
-                <p><span class="italic">Purdue University<br/>CS &amp; Finance (Dec 2026)</span></p>
-              </div>
-            </div>
-          </div>
-          <div class="about-text">
-            <p>Hello! I'm a student at Purdue University double majoring in Computer Science and Finance. I’ve completed internships and projects across ML, fintech, and software engineering—focused on ETL automation, AI agents, and full-stack development.</p>
-            <p>I'm seeking full-time roles in ML engineering, software engineering, and quantitative research. I like pairing clear user experiences with robust, scalable engineering.</p>
+    <section class="block" id="projects">
+      <div class="wrap">
+        <div class="title">
+          <h2><svg class="spark" aria-hidden="true"><use href="#star"/></svg>Selected projects</h2>
+          <div class="filters" role="group" aria-label="Project filters">
+            <button data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="ml" aria-pressed="false">AI / ML</button>
+            <button data-filter="web" aria-pressed="false">Full-stack</button>
+            <button data-filter="ar" aria-pressed="false">AR</button>
+            <button data-filter="quant" aria-pressed="false">Quant</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="section-title"><h2><i class="fas fa-briefcase"></i> Experience</h2></div>
-      <div class="grid">
-        
-        <!-- J&J Card -->
-        <article class="card item span-12 brand-jj">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
-            <div>
-              <h3 style="margin:0; color:#fff;">Johnson &amp; Johnson</h3>
-              <p class="muted" style="margin:4px 0 0 0;"><em>Software Engineer Intern</em></p>
-            </div>
-            <span class="kpi pill" style="margin:0;">June 2026 – August 2026 • New Brunswick, NJ</span>
+        <div class="work-grid">
+          <div class="entry" data-tags="ar web ml">
+            <button class="project" aria-haspopup="dialog" aria-controls="case-0">
+              <span class="cover"><svg viewBox="0 0 600 324" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                <rect width="600" height="324" fill="#dbe6fc"/>
+                <g transform="matrix(.85 .42 -.85 .42 323 -63)" stroke="#fcfdff" stroke-width="10" fill="#b0c7f0">
+                  <path d="M0 0H530V530H0Z"/><path d="M75 0v390h280V0zM73 260H0M75 113h461M218 113V0M355 200h190M75 196h143v65H75M213 391v120M361 319h158M288 307v88"/>
+                  <path d="M-65 323h201v-62h91V166h133V95" fill="none" stroke="#284ef2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="360" cy="95" r="18" fill="#2448ed" stroke-width="6"/>
+                </g>
+                <g transform="translate(548 128)"><path d="M0 0Q-34-32-34-58a34 34 0 0 1 68 0Q34-32 0 0" fill="#1844f3"/><circle cy="-58" r="14" fill="#fff"/></g>
+                <g transform="translate(119 144)"><rect width="207" height="51" rx="11" fill="#183175"/><path d="M29 38V21h16m-7-7 8 7-8 7" stroke="#fff" fill="none" stroke-width="3"/><text x="60" y="33" font-family="Arial" font-size="20" font-weight="bold" fill="white">Turn right</text></g>
+              </svg></span>
+              <span class="project-name"><strong>WayFindAR</strong><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+              <span class="caption">Indoor navigation with augmented reality</span>
+            </button>
+            <dialog id="case-0" aria-labelledby="title-0">
+              <form method="dialog"><button class="icon-btn dismiss" aria-label="Close project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+              <p class="kicker">2nd place · Ignite WebAR &amp; AI Pitch-Off</p>
+              <h3 id="title-0">WayFindAR</h3>
+              <p>Finding a meeting room in an unfamiliar office can take longer than getting to the building. WayFindAR puts walking directions directly over a phone’s camera view.</p>
+              <p>We used Three.js to draw 3D directions and a language model to suggest alternative routes, entry points and visiting times. Our pitch took second place.</p>
+              <p class="stack">TypeScript · Three.js · MindAR.js · Java</p>
+              <a class="button primary" href="https://youtu.be/5oLOx7MUNLE" target="_blank" rel="noopener">Watch the pitch<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            </dialog>
           </div>
-          <ul class="bullets" style="margin-top:16px;">
-            <li>Developed AI agents spanning input, routing, execution, and quality validation layers for anomaly detection in balance sheet account reconciliations, clearing over 60,000 unreconciled transactions across a global treasury portfolio.</li>
-            <li>Built a composite risk scoring model that classified 2,200 balance sheet accounts by severity, enabling finance teams to prioritize reconciliation items.</li>
-            <li>Used PySpark and SparkR to migrate forecasting models and data objects from Domino to Databricks, consolidating data from SAP S/4HANA, SAP Central Finance, and SAP Datasphere.</li>
-            <li>Created a SQL data model that unified actual, targeted, and predicted revenue data across regional and product segments, replacing Excel outputs with Power BI dashboards and a Copilot Q&amp;A interface for forecasting insights.</li>
-          </ul>
-        </article>
-
-        <!-- JPMorgan Chase Card -->
-        <article class="card item span-12 brand-jpmc">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
-            <div>
-              <h3 style="margin:0; color:#fff;">JPMorgan Chase</h3>
-              <p class="muted" style="margin:4px 0 0 0;"><em>Corporate Summer Analyst</em></p>
-            </div>
-            <span class="kpi pill" style="margin:0;">June 2025 – August 2025 • Newark, DE</span>
+          <div class="entry" data-tags="web ml">
+            <button class="project" aria-haspopup="dialog" aria-controls="case-1">
+              <span class="cover"><svg viewBox="0 0 600 324" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                <rect width="600" height="324" fill="#052756"/>
+                <g fill="none" stroke-width="55" transform="rotate(-22 300 162)">
+                  <rect width="560" height="558" x="50" y="-115" rx="182" stroke="#1172f2"/>
+                  <rect width="450" height="448" x="105" y="-60" rx="146" stroke="#70c9ff"/>
+                  <rect width="340" height="338" x="160" y="-5" rx="110" stroke="#d0f3fe"/>
+                </g>
+                <g transform="translate(300 162) rotate(-8)"><rect x="-157" y="-84" width="314" height="192" rx="15" fill="#031837" opacity=".3"/>
+                  <rect x="-157" y="-96" width="314" height="192" rx="15" fill="#0b4299" stroke="#5797f1"/>
+                  <text x="-129" y="-50" fill="#fff" font-family="Arial" font-weight="bold" font-size="22" letter-spacing="3">CHASE</text>
+                  <text x="-131" y="35" fill="#fff" font-family="Georgia" font-size="61" font-style="italic">Wrapped</text>
+                  <path d="M-129 68h86m12 0h29m12 0h13" stroke="#7cbeff" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="100" cy="-57" r="13" fill="#48bcfb"/><circle cx="117" cy="-57" r="13" fill="#fff" opacity=".7"/>
+                </g>
+              </svg></span>
+              <span class="project-name"><strong>Chase Wrapped</strong><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+              <span class="caption">A personalized recap of spending habits</span>
+            </button>
+            <dialog id="case-1" aria-labelledby="title-1">
+              <form method="dialog"><button class="icon-btn dismiss" aria-label="Close project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+              <p class="kicker">3rd place · JPMorgan Global Hackathon</p>
+              <h3 id="title-1">Chase Wrapped</h3>
+              <p>We turned financial summaries into an interactive story. A customer can step through highlights from their spending history instead of reading a transaction table.</p>
+              <p>I worked across the React interface and Java backend. We demoed the experience live for the hackathon panel and placed third.</p>
+              <p class="stack">Java · Spring Boot · REST · React</p>
+              <a class="button primary" href="https://youtu.be/_kFUI5TX-qA" target="_blank" rel="noopener">Watch the demo<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            </dialog>
           </div>
-          <ul class="bullets" style="margin-top:16px;">
-            <li>Engineered end-to-end data workflows using Alteryx and Python, implementing ETL pipelines that eliminated over 1,460 hours of manual processing annually and enabled real-time reporting for strategic decision-making.</li>
-            <li>Deployed an automated reconciliation workflow for the APAC region that scans millions of ledger entries and flags unsettled transactions, saving 200 hours annually and reducing reconciliation errors by 30%.</li>
-            <li>Applied Agile/Scrum methodology using Jira and Git to coordinate software delivery, accelerating MVP delivery timelines and reducing bug resolution time by 25%.</li>
-          </ul>
-        </article>
-
-        <!-- Ascendion Card -->
-        <article class="card item span-12 brand-ascendion">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
-            <div>
-              <h3 style="margin:0; color:#fff;">Ascendion</h3>
-              <p class="muted" style="margin:4px 0 0 0;"><em>Machine Learning Engineer</em></p>
-            </div>
-            <span class="kpi pill" style="margin:0;">June 2023 – August 2023 • Basking Ridge, NJ</span>
+          <div class="entry" data-tags="ml web">
+            <button class="project" aria-haspopup="dialog" aria-controls="case-2">
+              <span class="cover"><svg viewBox="0 0 600 324" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                <rect width="600" height="324" fill="#c4eee1"/>
+                <circle cx="109" cy="85" r="134" fill="#9be1cc"/><circle cx="536" cy="316" r="147" fill="#a0dece"/>
+                <g transform="translate(102 39)">
+                  <rect width="396" height="247" rx="18" fill="#112e2b"/>
+                  <text x="30" y="43" font-family="Arial" font-size="20" font-weight="bold" fill="#ecfffa">FinInsight</text>
+                  <path d="M32 134h332M32 95h332M32 173h332" stroke="#28554f"/>
+                  <path d="m32 165 31-26 25 8 33-47 33 15 18-27 54 37 41-33 19 9 26-31 23 5 30-23" stroke="#7ef2c7" stroke-width="4" fill="none" stroke-linejoin="round"/>
+                  <rect x="25" y="185" width="346" height="42" rx="21" fill="#294a46"/>
+                  <text x="42" y="211" font-family="Arial" font-size="14" fill="#d9eae6">What changed in my portfolio?</text>
+                  <circle cx="349" cy="206" r="15" fill="#a5f3db"/><path d="M349 213v-14l-6 6m6-6 6 6" stroke="#113933" stroke-width="2" fill="none"/>
+                </g>
+              </svg></span>
+              <span class="project-name"><strong>FinInsight Agent</strong><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+              <span class="caption">A portfolio assistant with conversation memory</span>
+            </button>
+            <dialog id="case-2" aria-labelledby="title-2">
+              <form method="dialog"><button class="icon-btn dismiss" aria-label="Close project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+              <p class="kicker">Independent project · AI engineering</p>
+              <h3 id="title-2">FinInsight Agent</h3>
+              <p>I built an assistant that remembers portfolio tickers and notes across conversations. Users can ask follow-up questions and get a summary of portfolio movements.</p>
+              <p>The assistant runs Llama 3 on Cloudflare Workers AI. D1 keeps the chat history, Durable Objects coordinate sessions and Vectorize provides optional semantic search.</p>
+              <p class="stack">Workers AI · D1 · Durable Objects · Vectorize</p>
+              <a class="button primary" href="https://github.com/KingShmo/cf_ai_fininsight_agent" target="_blank" rel="noopener">View source<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            </dialog>
           </div>
-          <ul class="bullets" style="margin-top:16px;">
-            <li>Developed predictive simulation components within a Divestiture Portfolio using C#, React, and Bootstrap to forecast budget allocations and visualize financial outcomes under varying asset sale scenarios.</li>
-            <li>Generated and queried Neo4j graph databases to model and visualize asset dependencies, enabling risk assessment in divestiture planning.</li>
-            <li>Created a Healthcare Chatbot using PyTorch, spaCy, and OpenCV that processes medical data to classify user-submitted images and symptoms, diagnose illnesses, and recommend potential treatments.</li>
-          </ul>
-        </article>
-
-        <!-- Coca-Cola Card -->
-        <article class="card item span-12 brand-coke">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
-            <div>
-              <h3 style="margin:0; color:#fff;">The Coca-Cola Company</h3>
-              <p class="muted" style="margin:4px 0 0 0;"><em>Asset Auditor</em></p>
-            </div>
-            <span class="kpi pill" style="margin:0;">June 2022 – August 2022 • Brooklyn, NY</span>
+          <div class="entry" data-tags="quant">
+            <button class="project" aria-haspopup="dialog" aria-controls="case-3">
+              <span class="cover"><svg viewBox="0 0 600 324" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                <rect width="600" height="324" fill="#f5dfbe"/>
+                <g transform="translate(290 230) scale(.83 .4) rotate(-45)" stroke="#793d0d" stroke-width="1.5">
+                  <g transform="translate(-175 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l21 -21v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l21 -21h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(-133 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l42 -42v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l42 -42h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(-91 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l63 -63v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l63 -63h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(-49 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l84 -84v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l84 -84h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(-7 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l105 -105v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l105 -105h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(35 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l126 -126v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l126 -126h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(77 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l147 -147v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l147 -147h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(119 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l168 -168v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l168 -168h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(161 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l189 -189v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l189 -189h32L32 0Z" fill="#fff2d7"/>
+                  </g><g transform="translate(203 -105)">
+                    <path d="M0 0h32v105H0Z" fill="#ef9565"/>
+                    <path d="M32 0l210 -210v105L32 105Z" fill="#d66730"/>
+                    <path d="M0 0l210 -210h32L32 0Z" fill="#fff2d7"/>
+                  </g>
+                </g>
+              </svg></span>
+              <span class="project-name"><strong>Stock selection with factors</strong><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+              <span class="caption">Backtesting four signals across US equities</span>
+            </button>
+            <dialog id="case-3" aria-labelledby="title-3">
+              <form method="dialog"><button class="icon-btn dismiss" aria-label="Close project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+              <p class="kicker">Research · Quantitative finance</p>
+              <h3 id="title-3">Stock selection with factors</h3>
+              <p>I ranked US equities using momentum, value, quality and defensive signals. Each quarter I grouped the stocks into ten portfolios by rank.</p>
+              <p>I compared return spreads between groups and charted how a dollar invested in each portfolio would have grown over the backtest.</p>
+              <p class="stack">R · Quarto</p>
+              <a class="button primary" href="https://github.com/KingShmo/Financial-Modeling-in-R-/blob/main/Anish%20Ketha%20-%20Project%203%20-%20Create%20a%20Stock-Picking%20Strategy.pdf" target="_blank" rel="noopener">Read the paper<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            </dialog>
           </div>
-          <ul class="bullets" style="margin-top:16px;">
-            <li>Automated asset tracking by processing audit data in Python with Pandas and advanced Excel formulas/pivot tables, saving over 900 hours annually in reporting time.</li>
-            <li>Developed automated analytics dashboards using Python and Excel to process asset performance data, apply statistical trend analysis, and identify high-retention locations for targeted asset placement.</li>
-            <li>Optimized surveyor routing using data-driven geographic clustering, improving operational efficiency and increasing daily asset audits by 40%.</li>
-          </ul>
-        </article>
-        
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-title"><h2><i class="fas fa-code"></i> Projects</h2></div>
-      <div class="filter" aria-label="Project filters">
-        <button class="toggle active" data-tag="all">All</button>
-        <button class="toggle" data-tag="ml">ML/AI</button>
-        <button class="toggle" data-tag="fullstack">Full-stack</button>
-        <button class="toggle" data-tag="ar">AR/3D</button>
-        <button class="toggle" data-tag="quant">Finance/Quant</button>
-      </div>
-
-      <div class="grid" id="project-grid">
-        <article class="card item project span-6" data-tags="ar fullstack">
-          <h3>WayFindAR</h3>
-          <p class="muted">Web/mobile indoor navigation overlaying <strong>3D directions</strong> on camera feeds (TypeScript, Three.js). <strong>LLM-guided</strong> route tips. <strong>Pitch-Off: WebAR &amp; AI — 2nd Place</strong>.</p>
-          <div class="stack">
-            <span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip">Java</span><span class="chip">LLMs</span><span class="chip">MindAR.js</span>
-          </div>
-          <div class="stack" style="margin-top:8px">
-            <a href="#" class="badge" aria-disabled="true">Demo (internal)</a>
-            <a class="badge" href="https://youtu.be/5oLOx7MUNLE" target="_blank" rel="noopener">Pitch video</a>
-          </div>
-        </article>
-
-        <article class="card item project span-6" data-tags="fullstack ml">
-          <h3>Chase Wrapped</h3>
-          <p class="muted">Interactive narratives for financial summaries. Delivered live demo to panel, securing <strong>3rd place</strong> at JPMorgan Global Hackathon.</p>
-          <div class="stack">
-            <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">REST APIs</span>
-          </div>
-          <div class="stack" style="margin-top:8px">
-            <a class="badge" href="https://youtu.be/_kFUI5TX-qA" target="_blank" rel="noopener">Demo</a>
-          </div>
-        </article>
-
-        <article class="card item project span-6" data-tags="ml">
-          <h3>Credit Card Fraud Detection</h3>
-          <p class="muted">Engineered features on transaction patterns and trained Naive Bayes and Random Forest classifiers with cross-validation for fraud detection.</p>
-          <div class="stack">
-            <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Seaborn</span><span class="chip">NumPy</span>
-          </div>
-          <div class="stack" style="margin-top:8px">
-             <a class="badge" href="https://github.com/KingShmo" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card item project span-6" data-tags="quant">
-          <h3>Factor-Based Stock-Picking</h3>
-          <p class="muted">Ranked U.S. equities by Momentum, Value, Quality, Defensive; backtested deciles; visualized return spreads and growth of $1.</p>
-          <div class="stack">
-            <span class="chip">R</span><span class="chip">Quarto</span>
-            <a class="badge" href="https://github.com/KingShmo/Financial-Modeling-in-R-/blob/main/Anish%20Ketha%20-%20Project%203%20-%20Create%20a%20Stock-Picking%20Strategy.pdf" target="_blank" rel="noopener">Paper</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-title"><h2><i class="fas fa-lightbulb"></i> Skills</h2></div>
-      <div class="grid">
-        <div class="card span-6">
-          <h3>Core Languages</h3>
-          <div class="skill-grid">
-            <div class="skill-item"><div class="skill-header"><span>Python</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div></div>
-            <div class="skill-item"><div class="skill-header"><span>Java</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div></div>
-            <div class="skill-item"><div class="skill-header"><span>TypeScript / JS</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div></div>
-            <div class="skill-item"><div class="skill-header"><span>C / C++ / C#</span><span>75%</span></div><div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div></div>
-            <div class="skill-item"><div class="skill-header"><span>SQL / R</span><span>80%</span></div><div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div></div>
-          </div>
-        </div>
-
-        <div class="card span-6">
-          <h3>Technologies &amp; Frameworks</h3>
-          <div style="margin-top: 16px;">
-            <div style="margin-bottom: 16px;">
-              <h4 style="margin:0 0 8px 0; color:var(--muted);">Infrastructure &amp; Data</h4>
-              <div class="stack">
-                <span class="chip">AWS</span>
-                <span class="chip">Docker</span>
-                <span class="chip">Kubernetes</span>
-                <span class="chip">Hadoop</span>
-                <span class="chip">Spark / PySpark</span>
-                <span class="chip">PostgreSQL</span>
-                <span class="chip">MongoDB</span>
-                <span class="chip">Oracle</span>
-              </div>
-            </div>
-            <div style="margin-bottom: 16px;">
-              <h4 style="margin:0 0 8px 0; color:var(--muted);">ML/AI</h4>
-              <div class="stack">
-                <span class="chip">TensorFlow</span>
-                <span class="chip">PyTorch</span>
-                <span class="chip">Keras</span>
-                <span class="chip">YOLOv8</span>
-              </div>
-            </div>
-            <div>
-              <h4 style="margin:0 0 8px 0; color:var(--muted);">Web &amp; APIs</h4>
-              <div class="stack">
-                <span class="chip">React</span>
-                <span class="chip">Spring Boot</span>
-                <span class="chip">Node.js</span>
-                <span class="chip">Flask</span>
-                <span class="chip">GraphQL</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card span-6">
-          <h3>Certifications &amp; Achievements</h3>
-          <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
-            <div style="display:flex;align-items:center;gap:10px;"><i class="fas fa-certificate" style="color:var(--accent);"></i> <span>Alteryx Designer Core</span></div>
-            <div style="display:flex;align-items:center;gap:10px;"><i class="fas fa-award" style="color:var(--accent);"></i> <span>Bloomberg Market Concepts (BMC)</span></div>
-            <div style="display:flex;align-items:center;gap:10px;"><i class="fas fa-medal" style="color:var(--accent);"></i> <span>JPMorgan Global Hackathon – 3rd Place</span></div>
-            <div style="display:flex;align-items:center;gap:10px;"><i class="fas fa-medal" style="color:var(--accent);"></i> <span>Ignite WebAR &amp; AI Pitch-Off – 2nd Place</span></div>
-          </div>
-        </div>
-
-        <div class="card span-6">
-          <h3>Tools &amp; Environments</h3>
-          <div class="stack" style="margin-top:16px;">
-            <span class="chip">Git</span>
-            <span class="chip">Alteryx Designer</span>
-            <span class="chip">DevShell</span>
-            <span class="chip">Jupyter / Google Colab</span>
-            <span class="chip">IntelliJ</span>
-            <span class="chip">VS Code</span>
-            <span class="chip">Vim</span>
-            <span class="chip">Figma</span>
-            <span class="chip">CircleCI</span>
+          <div class="entry" data-tags="ml" style="grid-column:1/-1">
+            <button class="project minor" aria-haspopup="dialog" aria-controls="case-4">
+              <span class="project-name"><strong>Credit card fraud detection</strong><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+              <span class="caption">Transaction classification in Python</span>
+            </button>
+            <dialog id="case-4" aria-labelledby="title-4">
+              <form method="dialog"><button class="icon-btn dismiss" aria-label="Close project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+              <p class="kicker">Independent project · Machine learning</p>
+              <h3 id="title-4">Credit card fraud detection</h3>
+              <p>I looked for unusual spending patterns and engineered features from the time between purchases, transaction behavior and anomalies.</p>
+              <p>I used cross-validation to compare Naive Bayes and Random Forest classifiers on their ability to distinguish fraudulent transactions from legitimate purchases.</p>
+              <p class="stack">Python · pandas · NumPy · Seaborn</p>
+              <a class="button primary" href="https://github.com/KingShmo/Credit-Card-Fraud-Classification-Model-" target="_blank" rel="noopener">View notebook repository<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            </dialog>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="span-12">
-      <div class="section-title"><h2><i class="fas fa-envelope"></i> Contact</h2></div>
-      <div class="card">
-        <div class="grid">
-          <div class="span-6">
-            <p><strong>Based in:</strong> New Jersey &amp; Indiana</p>
-            <p><strong>Email:</strong> <a href="mailto:kethaa0314@gmail.com">kethaa0314@gmail.com</a></p>
-            <p><strong>Phone:</strong> <a href="tel:+17327725810">+1 (732) 772-5810</a></p>
+    <section id="about" class="block">
+      <div class="wrap">
+        <div class="title"><h2><svg class="spark" aria-hidden="true"><use href="#star"/></svg>About me</h2></div>
+        <div class="biography">
+          <div>
+            <p>At <strong>Purdue University</strong>, I paired computer science with finance. My favorite problems sit between the two, especially the ones that start with a spreadsheet someone has to check by hand every morning.</p>
+            <p>I’m looking for full-time work in software engineering, machine learning or quantitative research. I split my time between New Jersey and Indiana.</p>
+            <p>Outside of engineering, I’m an Eagle Scout. For my service project, I led a team that built three storage units for the New Jersey Blind Citizens Association.</p>
           </div>
-          <div class="span-6">
-            <p><strong>Links:</strong></p>
-            <div class="icon-row" style="justify-content:flex-start">
-              <button class="icon-btn" title="LinkedIn" aria-label="LinkedIn"
-                      onclick="window.open('https://www.linkedin.com/in/anishketha', '_blank')">
-                <i class="fa-brands fa-linkedin"></i>
-              </button>
-              <button class="icon-btn circle" title="GitHub" aria-label="GitHub"
-                      onclick="window.open('https://github.com/KingShmo', '_blank')">
-                <i class="fa-brands fa-github"></i>
-              </button>
-              <button class="icon-btn resume" title="Résumé (PDF)" aria-label="Résumé"
-                      onclick="window.open('Anish_Ketha_Resume_2026.pdf', '_blank')">
-                <i class="fa-solid fa-file-lines"></i>
-              </button>
-            </div>
-          </div>
+          <dl class="skills" id="skills">
+            <div><dt>Education</dt><dd>Computer Science &amp; Finance<br>Purdue University, December 2026<br>Dean’s List, College of Science</dd></div>
+            <div><dt>Languages</dt><dd>Python, Java, TypeScript, SQL, R, C++, C#</dd></div>
+            <div><dt>ML &amp; data</dt><dd>PyTorch, TensorFlow, PySpark, Databricks, PostgreSQL</dd></div>
+            <div><dt>Web &amp; cloud</dt><dd>React, Spring Boot, Node.js, Cloudflare Workers, AWS, Docker</dd></div>
+            <div><dt>Credentials</dt><dd>Alteryx Designer Core<br>Bloomberg Market Concepts</dd></div>
+          </dl>
         </div>
       </div>
     </section>
-
-    <footer class="container footer">
-      <div class="divider"></div>
-      <p style="text-align: center; margin-top: 16px;">© <span id="y"></span> Anish Ketha — Purdue University '26</p>
-    </footer>
+    <section id="contact" class="block">
+      <div class="wrap">
+        <div class="title"><h2><svg class="spark" aria-hidden="true"><use href="#star"/></svg>Get in touch</h2></div>
+        <a id="email" href="mailto:kethaa0314@gmail.com">kethaa0314@gmail.com<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/anishketha" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          <a href="https://github.com/KingShmo" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          <a href="Anish_Ketha_Resume_2026.pdf" target="_blank" rel="noopener">Résumé<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer>
+    <div class="wrap row">
+      <span>© <span id="year">2026</span> Anish Ketha</span>
+      <a class="text-btn" href="#home">Back to top<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
 
   <script>
-    // Year
-    document.getElementById('y').textContent = new Date().getFullYear();
+    const $ = selector => document.querySelector(selector);
+    const all = selector => [...document.querySelectorAll(selector)];
+    $('#year').textContent = new Date().getFullYear();
 
-    // Theme toggle (persisted)
-    const html = document.documentElement;
-    const btn = document.getElementById('theme');
-    const stored = localStorage.getItem('theme');
-    if (stored){ html.className = stored; btn.textContent = stored === 'light' ? '🌙' : '☀️'; }
-    btn.addEventListener('click', () => {
-      const light = html.classList.toggle('light');
-      btn.textContent = light ? '🌙' : '☀️';
-      btn.setAttribute('aria-pressed', light);
-      localStorage.setItem('theme', light ? 'light' : '');
+    // Each curve is deterministic. No animation loop or canvas is needed.
+    const wave = $('#wave');
+    for (let i=0; i<34; i++) {
+      const t=i/33;
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', 'M-10 '+(310+t*85)
+        +' C180 '+(415+t*60)+' 200 '+(75+t*100)+' 407 '+(167+t*147)
+        +' S590 '+(404-t*180)+' 830 '+(46+t*242));
+      wave.append(path);
+    }
+
+    const theme = $('#theme');
+    function updateTheme() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      theme.setAttribute('aria-pressed',String(dark));
+      $('meta[name=theme-color]').content = dark ? '#141618' : '#faf9f6';
+    }
+    updateTheme();
+    theme.onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateTheme();
+      try { localStorage.setItem('ak-theme',root.dataset.theme) } catch {}
+    };
+
+    const menu = $('#menu'), nav = $('#nav');
+    function setMenu(open) {
+      menu.setAttribute('aria-expanded',String(open));
+      nav.classList.toggle('visible',open);
+    }
+    menu.onclick = () => setMenu(!nav.classList.contains('visible'));
+    document.addEventListener('click',event => {
+      if (!menu.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown',event => {
+      if (event.key === 'Escape' && nav.classList.contains('visible')) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    const links = all('#nav a');
+    function updateNav() {
+      const atEnd = window.innerHeight + scrollY >= document.documentElement.scrollHeight-3;
+      const active = atEnd ? (location.hash==='#about' ? links.at(-2) : links.at(-1))
+        : links.filter(a=>$(a.hash).getBoundingClientRect().top<=110).at(-1) || links[0];
+      for (const link of links) {
+        if (link === active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll',updateNav,{passive:true});
+    window.addEventListener('resize',updateNav);
+    window.addEventListener('hashchange',updateNav);
+    updateNav();
+
+    const employers = all('#employers details');
+    const allOpen = () => employers.every(job=>job.open);
+    $('#expand').onclick = () => {
+      const open = !allOpen();
+      employers.forEach(job=>job.open=open);
+    };
+    employers.forEach(job=>job.ontoggle=()=>{
+      $('#expand span').textContent = allOpen() ? 'Collapse all' : 'Expand all';
+      $('#expand svg').style.transform = allOpen() ? 'rotate(180deg)' : '';
+      updateNav();
     });
 
-    // Animate skill progress bars on scroll
-    document.querySelectorAll('.skill-progress').forEach(bar => {
-      const width = bar.style.width; bar.style.width = '0%';
-      const obs = new IntersectionObserver(e => {
-        if (e[0].isIntersecting){ bar.style.width = width; obs.unobserve(bar); }
-      }, { threshold: .5 });
-      obs.observe(bar);
-    });
-
-    // Projects filter logic
-    const toggles = document.querySelectorAll('.toggle');
-    const projects = document.querySelectorAll('#project-grid .project');
-    toggles.forEach(t => t.addEventListener('click', () => {
-      toggles.forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-      const tag = t.dataset.tag;
-      projects.forEach(p => {
-        const tags = p.dataset.tags.split(' ');
-        p.style.display = (tag === 'all' || tags.includes(tag)) ? '' : 'none';
-      });
-    }));
-
-    // Pretty fade-in for projects
-    const projObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          projObs.unobserve(entry.target);
+    const filters = all('[data-filter]');
+    for (const filter of filters) {
+      filter.onclick = () => {
+        filters.forEach(f=>f.setAttribute('aria-pressed',String(f===filter)));
+        const tag = filter.dataset.filter;
+        for (const entry of all('.entry')) {
+          entry.hidden = tag !== 'all' && !entry.dataset.tags.split(' ').includes(tag);
         }
-      });
-    }, { threshold: .25 });
-    document.querySelectorAll('.project').forEach(card => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(14px)';
-      projObs.observe(card);
-    });
+        updateNav();
+      };
+    }
+    for (const button of all('.project')) {
+      const dialog = document.getElementById(button.getAttribute('aria-controls'));
+      button.onclick = () => dialog.showModal();
+      dialog.onclick = event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) dialog.close();
+      };
+    }
   </script>
 </body>
 </html>
