@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://kingshmo.github.io/og-card.png">
   <script>
     try {
-      if (localStorage.getItem('ak-theme') === 'dark') document.documentElement.dataset.theme='dark';
+      if (localStorage.getItem('ak-theme') === 'light') document.documentElement.dataset.theme='light';
     } catch {}
     // Keep local and branch previews out of production analytics.
     if (location.hostname === 'kingshmo.github.io' && ['/', '/index.html'].includes(location.pathname)) {
@@ -30,13 +30,13 @@
   <style>
     :root {
       --paper: #faf9f6; --panel: #fff; --ink: #18191d; --muted: #565960; --rule: #dcdcd7;
-      --blue: #2549eb; --accent: #2449f0; --green: #18925f; --soft: #eeede8;
+      --blue: #7b5c18; --accent: #cfb991; --green: #18925f; --soft: #eeede8;
       --gutter: clamp(24px,7.6vw,136px);
       color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 83px;
     }
     [data-theme=dark] {
       --paper: #141618; --panel: #1b1e21; --ink: #f4f3ef; --muted: #b8bbc3; --rule: #34393e;
-      --blue: #91abff; --accent: #3559f4; --green: #4cd59c; --soft: #24262b; color-scheme: dark;
+      --blue: #cfb991; --accent: #cfb991; --green: #4cd59c; --soft: #24262b; color-scheme: dark;
     }
     * { box-sizing: border-box }
     body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased }
@@ -80,8 +80,8 @@
     .role em { font:italic 1.08em Georgia,serif; letter-spacing:-.045em; color:var(--blue) }
     .bio { max-width:492px; line-height:1.65; font-size:clamp(17px,1.32vw,19px); color:var(--muted); margin-top:21px; letter-spacing:-.012em }
     .tools { gap:12px; margin-top:31px }
-    .primary { color:white; background:var(--accent); height:50px; padding:0 23px; border:0; gap:15px }
-    .primary:hover { color:white; background:#1935b9 }
+    .primary { color:black; background:var(--accent); height:50px; padding:0 23px; border:0; gap:15px }
+    .primary:hover { color:white; background:#7b5c18 }
     .primary .icon { width:19px; height:19px }
     .tools::after { content:""; width:1px; height:24px; background:var(--rule); margin-inline:10px 5px }
     .social { order:1; transition:color .2s,transform .2s }
@@ -91,7 +91,7 @@
     .portrait:hover { transform:rotate(1.5deg) translateY(-3px) }
     .portrait img { display:block; width:100%; aspect-ratio:1/1.08; object-fit:cover; object-position:center 41%; height:auto; background:#d9d6de }
     figcaption { display:flex; justify-content:center; align-items:center; height:clamp(56px,5vw,68px) }
-    .signature { width:50%; height:82%; color:#193ebf }
+    .signature { width:50%; height:82%; color:#7b5c18 }
     .rays { position:absolute; width:20%; top:-10%; right:-14%; color:var(--blue); transform:rotate(-6deg) }
     .wave { position:absolute; pointer-events:none; z-index:-1; width:max(61vw,735px); height:94%; top:6%; left:calc(50% - 6vw); color:var(--blue); opacity:.33; mask-image:linear-gradient(90deg,transparent 0%,#000 35%) }
     .block { border-top:1px solid var(--rule); padding:65px 0 80px }
@@ -296,7 +296,7 @@
           <p class="status">Open to full-time roles</p>
           <h1 id="name">Anish Ketha<span>.</span></h1>
           <p class="role">Software &amp; <em>ML Engineer</em></p>
-          <p class="bio">I build software for finance teams, from AI agents at Johnson &amp; Johnson to automated reporting at JPMorgan Chase.</p>
+          <p class="bio">I’m a Purdue student studying computer science and finance, building software across AI, data and augmented reality.</p>
           <div class="tools">
             <a class="button primary" href="#contact">Get in touch<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
             <a class="social" href="https://github.com/KingShmo" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
@@ -306,11 +306,11 @@
         </div>
         <figure class="portrait">
           <img src="portrait.jpg" alt="Anish Ketha" width="1365" height="2048" fetchpriority="high">
-          <figcaption aria-label="Purdue ’26">
+          <figcaption aria-label="Purdue ’27">
             <svg class="signature" viewBox="0 0 172 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" aria-hidden="true">
               <g transform="rotate(-5 80 27) skewX(-8)">
                 <path d="M12 45Q17 21 21 12M7 23C7 7 49 -1 39 15Q33 25 14 30M42 24Q34 47 51 23Q45 42 59 27L62 21L59 33Q67 18 72 22M84 23C79 16 68 33 74 33Q80 34 91 7Q82 42 95 25Q90 40 105 21Q99 43 116 23Q117 15 111 23Q104 39 124 26"/>
-                <path d="M129 11l-3 6M135 18C141 3 157 10 135 28L131 32Q140 28 148 30M168 10Q153 17 153 28C154 39 172 19 162 20Q158 20 154 25" />
+                <path d="M129 11l-3 6M135 18C141 3 157 10 135 28L131 32Q140 28 148 30M153 13Q160 13 168 10L154 30" />
                 <path d="M36 44Q87 35 155 39" stroke-width="1.65"/>
               </g>
             </svg>
@@ -327,6 +327,18 @@
           <button id="expand" class="text-btn" aria-controls="employers"><span>Expand all</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div class="employers" id="employers">
+	<details>
+		<summary>
+			<span class="summary-main">
+				<span class="logo asc" aria-hidden="true"><img src="rokt_logo.svg" alt="" style="width:90%;height:90%;object-fit:contain"></span>
+				<span><span class="company">Rokt</span><span class="job">Software Engineer Intern</span></span>
+			</span>
+			<span class="summary-meta"><span class="when">Jan – May 2027</span><span class="location">Upcoming</span></span>
+			<span class="plus" aria-hidden="true"></span>
+		</summary>
+		<div class="detail">Agentic Ecommerce.</div>
+	</details>
+
           <details open>
             <summary>
               <span class="summary-main">
@@ -360,7 +372,7 @@
           <details>
             <summary>
               <span class="summary-main">
-                <span class="logo asc" aria-hidden="true">A</span>
+                <span class="logo asc" aria-hidden="true"><img src="ascendion-logo-white.svg" alt="" width="48"></span>
                 <span><span class="company">Ascendion</span><span class="job">Machine Learning Engineer</span></span>
               </span>
               <span class="summary-meta"><span class="when">Jun – Aug 2023</span><span class="location">Basking Ridge, NJ</span></span>
@@ -572,12 +584,12 @@
         <div class="title"><h2><svg class="spark" aria-hidden="true"><use href="#star"/></svg>About me</h2></div>
         <div class="biography">
           <div>
-            <p>At <strong>Purdue University</strong>, I paired computer science with finance. My favorite problems sit between the two, especially the ones that start with a spreadsheet someone has to check by hand every morning.</p>
-            <p>I’m looking for full-time work in software engineering, machine learning or quantitative research. I split my time between New Jersey and Indiana.</p>
-            <p>Outside of engineering, I’m an Eagle Scout. For my service project, I led a team that built three storage units for the New Jersey Blind Citizens Association.</p>
+            <p>I'm pursuing a double degree in computer science and finance at <strong>Purdue University</strong>, with concentrations in machine learning and data analytics. I'm interested in creating algorithms for financial applications.</p>
+            <p>I’m looking for full-time work in software engineering, cybersecurity, machine learning, or quantitative research.</p>
+            <p>Outside of engineering, I love being active, binging movies and TV shows, and traveling for the experiences, culture and food.</p>
           </div>
           <dl class="skills" id="skills">
-            <div><dt>Education</dt><dd>Computer Science &amp; Finance<br>Purdue University, December 2026<br>Dean’s List, College of Science</dd></div>
+            <div><dt>Education</dt><dd>Computer Science &amp; Finance<br>Purdue University, 2027<br>Dean’s List, College of Science</dd></div>
             <div><dt>Languages</dt><dd>Python, Java, TypeScript, SQL, R, C++, C#</dd></div>
             <div><dt>ML &amp; data</dt><dd>PyTorch, TensorFlow, PySpark, Databricks, PostgreSQL</dd></div>
             <div><dt>Web &amp; cloud</dt><dd>React, Spring Boot, Node.js, Cloudflare Workers, AWS, Docker</dd></div>
